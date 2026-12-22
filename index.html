@@ -254,7 +254,9 @@ header .btn{min-height:42px;padding:0 18px;font-size:15px}
 #contact .cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 #contact .user{display:block;margin-top:18px;font-weight:800}
 footer{padding:28px 0;color:var(--dim);font-weight:700;font-size:14px;border-top:1px solid var(--line)}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:70px}
+footer .mk a{color:var(--ink);background:var(--y);padding:2px 12px;border-radius:999px;text-decoration:none;border:2px solid var(--ink)}
+footer .mk a:hover{background:var(--y2)}
 </style>
 <section id="contact"><div class="wrap reveal"><div class="box">
   <p class="lab" style="color:#4a3a00;justify-content:center">📬 Contact</p>
@@ -263,8 +265,71 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="cta"><a class="btn" style="background:var(--ink);color:#fff" href="https://discordapp.com/users/1487912529492443210" target="_blank" rel="noopener">Message me on Discord ↗</a></div>
   <span class="user">Discord: youronlyduck</span>
 </div></div></section>
-<footer><div class="wrap"><span>© 2026 Duck</span><span>Roblox &amp; Discord Community Manager</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Duck · Roblox &amp; Discord Community Manager</span><span class="mk">Made by Hugo · <a href="https://discord.com/users/1402254243456352286" target="_blank" rel="noopener">Contact me</a></span></div></footer>
 
+<style>
+#mp{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border-radius:999px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink);cursor:pointer;max-width:calc(100% - 32px);font:inherit;color:inherit;text-align:left}
+#mp:hover{transform:translateY(-2px)}
+#mp .art{position:relative;width:46px;height:46px;border-radius:50%;flex:none;overflow:hidden;background:var(--y)}
+#mp .art img{width:100%;height:100%;object-fit:cover;transform:scale(1.35)}
+#mp.on .art img{animation:spin 8s linear infinite}
+@keyframes spin{to{transform:scale(1.35) rotate(360deg)}}
+#mp .art .eq{position:absolute;inset:0;display:flex;gap:3px;align-items:end;justify-content:center;padding-bottom:13px;background:rgba(0,0,0,.35)}
+#mp .art .eq i{width:4px;height:30%;background:#fff;border-radius:2px}
+#mp.on .art .eq i{animation:eq 1s ease-in-out infinite}#mp .art .eq i:nth-child(2){animation-delay:.2s}#mp .art .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{50%{height:70%}}
+#mp .tx{min-width:0}
+#mp .tx b{display:block;font:800 15px Nunito,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+#mp .tx span{display:block;font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+#mp .pp{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--y);color:var(--ink);display:grid;place-items:center;flex:none;cursor:pointer}
+#mp .pp:hover{transform:scale(1.06)}
+.ico-play{width:0;height:0;border-left:12px solid currentColor;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+.ico-pause{width:12px;height:14px;border-left:4px solid currentColor;border-right:4px solid currentColor}
+#mm{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:3vh 3vw;background:rgba(31,36,48,.55);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#mm.open{opacity:1;visibility:visible}
+#mm .box{width:100%;height:94vh;max-width:1400px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);overflow:hidden;gap:28px;background:linear-gradient(160deg,#fff,#fff6d6);border:2px solid var(--ink);border-radius:24px;padding:28px;box-shadow:0 30px 90px rgba(0,0,0,.6);transform:translateY(16px) scale(.98);transition:transform .3s}
+#mm.open .box{transform:none}
+#mm .now{display:flex;flex-direction:column;gap:18px;min-height:0}
+#mm .vid{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:2px solid var(--ink)}
+#mm .vid iframe,#mm .vid>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+#mm h3{font:800 clamp(26px,3vw,40px)/1.05 Fredoka,Nunito,sans-serif;margin:0;letter-spacing:-.02em}
+#mm .ar{color:var(--dim);font-size:16px;margin-top:6px}
+#mm .ctl{display:flex;align-items:center;gap:14px;margin-top:auto}
+#mm .ctl button{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:18px}
+#mm .ctl button:hover{background:var(--y3)}
+#mm .ctl .big{width:68px;height:68px;background:var(--y);color:var(--ink)}
+#mm .ctl .big .ico-play{border-left-width:16px;border-top-width:11px;border-bottom-width:11px}
+#mm .ctl .big .ico-pause{width:16px;height:20px;border-left-width:5px;border-right-width:5px}
+#mm .side{display:flex;flex-direction:column;min-height:0}
+#mm .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#mm .top h4{font:700 20px Fredoka,Nunito,sans-serif;margin:0;flex:1}
+#mm .x{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff;color:var(--ink);font-size:22px;cursor:pointer}
+#mm input{width:100%;min-height:46px;font:16px Nunito,sans-serif;background:#fff;border:2px solid var(--line);border-radius:12px;color:var(--ink);padding:0 14px;margin-bottom:12px}
+#mm ul{list-style:none;margin:0;padding:0;overflow:auto;flex:1;min-height:0}
+#mm li button{width:100%;display:flex;align-items:center;gap:14px;padding:10px;border:0;border-radius:12px;background:none;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+#mm li button:hover{background:var(--y3)}
+#mm li button.on{background:var(--y)}
+#mm li img{width:64px;height:48px;object-fit:cover;border-radius:8px;flex:none;background:var(--y3)}
+#mm li b{display:block;font-size:15px}#mm li small{color:var(--dim);font-size:13px}
+#mm li .pl{margin-left:auto;color:var(--ink);font-size:12px;font-weight:700;letter-spacing:.1em}
+#mm .empty{color:var(--dim);padding:10px}
+@media(max-width:820px){#mm{padding:0}#mm .box{height:100vh;grid-template-columns:minmax(0,1fr);border-radius:0;padding:18px;overflow:auto;grid-template-rows:auto minmax(320px,1fr)}#mm .ctl{margin-top:0}}
+</style>
+<button id="mp" type="button" aria-label="Open music player"><span class="art"><img id="mpArt" alt=""><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="tx"><b id="pt">No Idea</b><span id="pa">Don Toliver</span></span><span class="pp" id="mpPP" role="button" aria-label="Play or pause"><i class="ico-play"></i></span></button>
+<div id="mm" role="dialog" aria-modal="true" aria-label="Music player">
+ <div class="box">
+  <div class="now">
+   <div class="vid"><div id="yt"></div></div>
+   <div><h3 id="mmT">No Idea</h3><div class="ar" id="mmA">Don Toliver</div></div>
+   <div class="ctl"><button id="mmPrev" aria-label="Previous song">⏮</button><button class="big" id="mmPP" aria-label="Play or pause"><i class="ico-play"></i></button><button id="mmNext" aria-label="Next song">⏭</button></div>
+  </div>
+  <div class="side">
+   <div class="top"><h4>All songs</h4><button class="x" id="mmX" aria-label="Close music player">×</button></div>
+   <input id="pq" type="search" placeholder="Search songs" aria-label="Search songs">
+   <ul id="pl"></ul>
+  </div>
+ </div>
+</div>
 <script>
 {
 /* ===== EDIT CONTENT HERE ===== */
@@ -329,6 +394,7 @@ Promise.all([
    gr.querySelector('small').textContent=fmt(v.visits)+' visits · '+fmt(v.playing)+' playing';
    el.querySelector('.shots').innerHTML=v.shots.map(u=>`<img alt="${esc(g.n)} screenshot" loading="lazy" src="${esc(u)}">`).join('');if(!v.shots.length)el.querySelector('.shots').remove();
    v.shots.forEach(u=>pool.push(u));banner(el,v.shots[0]);if(!v.shots.length)banner(el,v.icon,1);setIco(el,v.icon)}
+  const st=el.querySelector('.stats');if(!iv&&st){if(v)st.innerHTML='<span class="on"><i></i>'+fmt(v.playing)+' playing</span><span class="mm"><i class="m"></i>'+fmt(v.visits)+' visits</span>';else st.remove()}
   if(iv&&iv.icon)setIco(el,iv.icon)});
  if(V)countTo('sV',V);if(M)countTo('sM',M);if(P)countTo('sP',P);fillCards()});
 const NC=()=>innerWidth<760?10:14;
@@ -360,6 +426,47 @@ $('rf').addEventListener('submit',async e=>{e.preventDefault();const note=$('rfN
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const songs=[
+ {t:"No Idea",a:"Don Toliver",yt:"_r-nPqWGG6c"},
+ {t:"After Party",a:"Don Toliver",yt:"4IahvCIqeOc"},
+ {t:"Lose My Mind (feat. Doja Cat)",a:"Don Toliver",yt:"WWEs82u37Mw"},
+ {t:"No Pole",a:"Don Toliver",yt:"A5mURRozXtg"},
+ {t:"Bandit",a:"Don Toliver",yt:"FauDn2LkeQ4"},
+ {t:"Can't Feel My Legs",a:"Don Toliver",yt:"og5XaUWmIZs"},
+ {t:"FE!N (feat. Playboi Carti)",a:"Travis Scott",yt:"B9synWjqBn8"},
+ {t:"goosebumps (feat. Kendrick Lamar)",a:"Travis Scott",yt:"Dst9gZkq1a8"},
+ {t:"SICKO MODE (feat. Drake)",a:"Travis Scott",yt:"6ONRf7h3Mdk"},
+ {t:"Starboy (feat. Daft Punk)",a:"The Weeknd",yt:"34Na4j8AVgA"},
+ {t:"Creepin'",a:"Metro Boomin, The Weeknd & 21 Savage",yt:"61ymOWwOwuk"},
+ {t:"Mask Off",a:"Future",yt:"xvZqHgFz51I"}
+];
+// music player (YouTube, full song, repeats)
+const mp=$('mp'),mm=$('mm');let cur=0,yp=null,ready=false,playing=false,started=false;
+const thumb=id=>`https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
+const drawList=()=>{const q=$('pq').value.trim().toLowerCase();const list=songs.map((s,i)=>[s,i]).filter(([s])=>!q||(s.t+' '+s.a).toLowerCase().includes(q));
+ $('pl').innerHTML=list.length?list.map(([s,i])=>`<li><button data-i="${i}" class="${i===cur?'on':''}"><img alt="" loading="lazy" src="${thumb(s.yt)}"><span><b>${esc(s.t)}</b><small>${esc(s.a)}</small></span>${i===cur?`<span class="pl">${playing?'PLAYING':'SELECTED'}</span>`:''}</button></li>`).join(''):'<li class="empty">No songs match.</li>'};
+const ico=()=>`<i class="${playing?'ico-pause':'ico-play'}"></i>`;
+const setUI=()=>{mp.classList.toggle('on',playing);$('mpPP').innerHTML=ico();$('mmPP').innerHTML=ico();drawList()};
+const show=i=>{const s=songs[i];$('pt').textContent=s.t;$('pa').textContent=s.a;$('mmT').textContent=s.t;$('mmA').textContent=s.a;$('mpArt').src=thumb(s.yt)};
+const load=i=>{cur=(i+songs.length)%songs.length;show(cur);started=true;if(ready){yp.loadVideoById(songs[cur].yt);yp.unMute()}setUI()};
+const start=()=>{if(!ready||started)return;started=true;yp.unMute();yp.setVolume(70);yp.playVideo();setUI()};
+const toggle=()=>{if(!ready)return;started=true;if(playing)yp.pauseVideo();else{yp.unMute();yp.playVideo()}};
+window.onYouTubeIframeAPIReady=()=>{yp=new YT.Player('yt',{videoId:songs[0].yt,playerVars:{playsinline:1,controls:0,rel:0,modestbranding:1},events:{
+ onReady:()=>{ready=true},
+ onStateChange:e=>{if(e.data===YT.PlayerState.ENDED){yp.seekTo(0);yp.playVideo()}playing=e.data===YT.PlayerState.PLAYING;if(playing)started=true;setUI()}}})};
+const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.body.appendChild(tag);
+addEventListener('pointerdown',e=>{if(!e.target.closest('#mp,#mm'))start()});
+const openM=()=>{mm.classList.add('open');document.body.style.overflow='hidden';$('mmX').focus()},closeM=()=>{mm.classList.remove('open');document.body.style.overflow='';mp.focus()};
+mp.addEventListener('click',e=>{if(e.target.closest('#mpPP')){toggle();return}openM()});
+$('mmX').addEventListener('click',closeM);
+mm.addEventListener('click',e=>{if(e.target===mm)closeM()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&mm.classList.contains('open'))closeM()});
+$('mmPP').addEventListener('click',toggle);
+$('mmPrev').addEventListener('click',()=>load(cur-1));$('mmNext').addEventListener('click',()=>load(cur+1));
+$('pq').addEventListener('input',drawList);
+$('pl').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)load(+b.dataset.i)});
+show(0);setUI();
 }
 </script>
 </body>
